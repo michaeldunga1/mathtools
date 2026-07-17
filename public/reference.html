@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathTools — Formula &amp; concept reference</title>
+  <meta name="description" content="Searchable reference of formulas, concepts, laws, and constants across mathematics, science, and engineering. Runs locally in your browser.">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reference.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .no-js-message { display: block !important; }
+      .ref-layout, .ref-controls, .ref-summary { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="shell shell-ref">
+    <header class="site-header reveal" style="--reveal-delay: 0ms">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+          <path d="M8 16h16M16 8v16" stroke="currentColor" stroke-width="1.25" opacity=".3"/>
+          <circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M16 6.5v2.5M16 23v2.5M6.5 16h2.5M23 16h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-copy">
+          <h1 class="brand-name">MathTools</h1>
+          <p class="brand-tagline">Formulas, concepts &amp; reference across the sciences</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme">Light</button>
+      </div>
+    </header>
+
+    <nav class="app-nav reveal" style="--reveal-delay: 30ms" aria-label="MathTools apps">
+      <a class="app-nav-link" href="/">Unit converter</a>
+      <a class="app-nav-link" href="/calculator.html">Scientific calculator</a>
+      <a class="app-nav-link" href="/tools.html">Math toolbox</a>
+      <a class="app-nav-link is-active" href="/reference.html" aria-current="page">Formula reference</a>
+    </nav>
+
+    <p class="no-js-message" hidden>
+      Enable JavaScript to browse the formula and concept reference. All data loads and searches locally in your browser.
+    </p>
+
+    <section class="ref-controls reveal" style="--reveal-delay: 70ms" aria-label="Search and filter reference">
+      <label class="search-field" for="ref-search">
+        <span class="sr-only">Search formulas and concepts</span>
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input
+          type="search"
+          id="ref-search"
+          class="search-input"
+          placeholder="Search Ohm’s law, derivative, entropy, Bayes, NPV…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </label>
+      <div class="ref-filter-row">
+        <div id="field-filters" class="category-rail category-rail-wrap" role="toolbar" aria-label="Fields of study"></div>
+        <label class="type-filter" for="type-filter">
+          <span class="sr-only">Entry type</span>
+          <select id="type-filter" class="type-select">
+            <option value="all">All types</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <p id="ref-empty" class="tools-empty reveal" style="--reveal-delay: 100ms" hidden>
+      No entries match. Try another keyword, field, or type.
+    </p>
+
+    <div class="ref-layout reveal" style="--reveal-delay: 110ms">
+      <div id="ref-list" class="ref-list" role="list" aria-label="Matching reference entries"></div>
+      <aside id="ref-detail" class="ref-detail" aria-live="polite">
+        <div class="ref-detail-placeholder">
+          <p>Select an entry to view its formula, variables, and notes.</p>
+        </div>
+      </aside>
+    </div>
+
+    <p class="ref-summary reveal" style="--reveal-delay: 160ms">
+      Showing <strong id="ref-shown">0</strong> of <strong id="ref-total">0</strong> entries
+      across <strong id="ref-fields">0</strong> fields
+    </p>
+
+    <footer class="site-footer reveal" style="--reveal-delay: 200ms">
+      <p>Local-first reference · Not a substitute for textbooks or standards · Runs in your browser</p>
+      <a href="https://swiftener.com" class="footer-link">Swiftener</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/reference.js"></script>
+  <script src="reference-app.js"></script>
+</body>
+</html>

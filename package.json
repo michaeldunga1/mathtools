@@ -1,0 +1,23 @@
+{
+  "name": "@swiftener/mathtools",
+  "version": "1.0.0",
+  "description": "Browser-based unit converter, calculator, toolbox, and formula reference for Swiftener",
+  "homepage": "https://math.swiftener.com",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:reference": "python3 scripts/build_reference_data.py",
+    "test": "node test/calculator.test.js && node test/calculator.ui.test.js && node test/tools.test.js && node test/reference.test.js"
+  },
+  "keywords": ["unit-converter", "mathtools", "formula-reference", "swiftener"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
